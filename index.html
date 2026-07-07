@@ -35,6 +35,8 @@
             font-weight: 900;
             font-size: 1.6rem;
             color: #fff;
+            display: flex;
+            align-items: center;
         }
         .navbar-custom .navbar-brand span {
             color: var(--primary-gold);
@@ -98,6 +100,8 @@
             transition: all 0.3s;
             border: none;
             font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
         }
         .btn-shop:hover {
             background-color: #e69500;
@@ -114,6 +118,7 @@
             font-weight: 600;
             transition: all 0.3s;
             text-decoration: none;
+            display: inline-block;
         }
         .btn-call:hover {
             background-color: #fff;
@@ -239,6 +244,7 @@
             color: var(--primary-gold);
         }
 
+        /* ========== RESPONSIVE ENHANCEMENTS ========== */
         @media (max-width: 768px) {
             .hero-text h1 {
                 font-size: 2.2rem;
@@ -260,15 +266,100 @@
             .offer-details {
                 padding: 20px;
             }
+            .btn-shop, .btn-call {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Extra Small Devices (phones, less than 576px) */
+        @media (max-width: 575.98px) {
+            /* Navbar logo smaller */
+            .brand-logo {
+                height: 35px;
+                margin-right: 8px;
+            }
+            .navbar-custom .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            /* Hero */
+            .hero-section {
+                padding: 40px 0;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            .hero-text .tagline {
+                font-size: 1rem;
+            }
+            .hero-section .hero-img {
+                max-height: 200px;
+                margin-top: 15px;
+                border-radius: 15px;
+            }
+            /* Make hero buttons full width and stacked */
+            .hero-text .d-flex {
+                flex-direction: column;
+            }
+            .btn-shop, .btn-call {
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Features */
+            .features-section {
+                padding: 50px 0;
+            }
+            .feature-card {
+                padding: 20px 15px;
+            }
+            .feature-card i {
+                font-size: 2.5rem;
+            }
+
+            /* Offer */
+            .offer-section {
+                padding: 50px 0;
+            }
+            .offer-card img {
+                max-height: 250px;
+                object-fit: cover;
+            }
+            .offer-details {
+                padding: 20px 15px;
+            }
+            .price-strike {
+                font-size: 1.2rem;
+                margin-right: 10px;
+            }
+            .price-special {
+                font-size: 2rem;
+            }
+            .price-special small {
+                font-size: 1rem;
+            }
+
+            /* CTA */
+            .cta-section {
+                padding: 40px 0;
+            }
+            .cta-section .phone-big {
+                font-size: 1.5rem;
+            }
+            .cta-section h2 {
+                font-size: 1.5rem;
+            }
+
+            /* Footer social icons */
+            .footer .social-icon {
+                font-size: 1.5rem;
+                margin-right: 10px;
+            }
         }
     </style>
 </head>
 <body>
-
-
-    
-
-
 
     <!-- ================= NAVBAR ================= -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
@@ -399,8 +490,8 @@
                     <div class="phone-big">
                         <i class="fas fa-phone-alt me-3" style="color: #fff;"></i> 0333-8951377
                     </div>
-                    <div class="mt-4">
-                        <a href="tel:03338951377" class="btn btn-shop me-3">
+                    <div class="mt-4 d-flex flex-wrap justify-content-center gap-3">
+                        <a href="tel:03338951377" class="btn btn-shop">
                             <i class="fas fa-phone me-2"></i> Call Now
                         </a>
                         <a href="#" class="btn btn-outline-light">
