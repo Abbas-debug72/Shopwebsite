@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!-- === FAVICON  -->
+    <link rel="icon" type="image/png" href="./static/logo.jpg" />
+    <title>Kaaf Kaaf Cash & Carry</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #D32F2F;
+            --primary-dark: #1A1A1A;
+            --primary-gold: #F5A623;
+            --text-light: #F8F9FA;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            padding: 10px 0;
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+        .navbar-custom .navbar-brand span {
+            color: var(--primary-gold);
+        }
+        .navbar-custom .nav-link {
+            color: #ccc !important;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #fff !important;
+        }
+        .navbar-custom .nav-link.active {
+            color: var(--primary-gold) !important;
+        }
+        .brand-logo {
+            height: 45px;
+            width: auto;
+            margin-right: 12px;
+        }
+
+        /* Hero Section (using poster2 as background overlay) */
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 60px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section .hero-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .hero-section .hero-img:hover {
+            transform: scale(1.02);
+        }
+        .hero-text h1 {
+            font-weight: 900;
+            font-size: 3.2rem;
+            line-height: 1.2;
+        }
+        .hero-text h1 .highlight {
+            color: var(--primary-gold);
+        }
+        .hero-text .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            font-weight: 400;
+        }
+        .btn-shop {
+            background-color: var(--primary-gold);
+            color: #000;
+            font-weight: 800;
+            padding: 14px 40px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1.1rem;
+        }
+        .btn-shop:hover {
+            background-color: #e69500;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(245, 166, 35, 0.3);
+        }
+        .btn-call {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-call:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 70px 0;
+            background-color: #ffffff;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .feature-card:hover {
+            border-bottom-color: var(--primary-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        .feature-card h5 {
+            font-weight: 800;
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Offer Section (Poster 1 - Pepsi) */
+        .offer-section {
+            padding: 70px 0;
+            background: linear-gradient(145deg, #f0f2f5 0%, #ffffff 100%);
+        }
+        .offer-card {
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            transition: transform 0.3s;
+        }
+        .offer-card:hover {
+            transform: scale(1.01);
+        }
+        .offer-card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .offer-details {
+            padding: 30px;
+        }
+        .offer-details .badge-offer {
+            background: var(--primary-red);
+            color: #fff;
+            font-weight: 800;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .price-strike {
+            font-size: 1.4rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 15px;
+        }
+        .price-special {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+        }
+        .price-special small {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Contact / CTA */
+        .cta-section {
+            padding: 60px 0;
+            background: var(--primary-dark);
+            color: #fff;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-weight: 900;
+        }
+        .cta-section .phone-big {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111;
+            color: #aaa;
+            padding: 40px 0 20px;
+            border-top: 3px solid var(--primary-gold);
+        }
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+        }
+        .footer .social-icon {
+            color: #aaa;
+            font-size: 1.8rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        .footer .social-icon:hover {
+            color: var(--primary-gold);
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+                text-align: center;
+            }
+            .hero-text .tagline {
+                text-align: center;
+            }
+            .hero-section .hero-img {
+                max-height: 250px;
+                margin-top: 20px;
+            }
+            .price-special {
+                font-size: 2.2rem;
+            }
+            .cta-section .phone-big {
+                font-size: 1.8rem;
+            }
+            .offer-details {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    
+
+
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="static/logo.png" alt="Kaaf Kaaf Logo" class="brand-logo" 
+                     onerror="this.style.display='none'"> 
+                KAAF<span>KAAF</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#offer">Special Offer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION (Uses poster2) ================= -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-text">
+                    <h1>Where <span class="highlight">Smart Families</span> Save More</h1>
+                    <p class="tagline mt-3">
+                        From daily essentials to family favorites, everything you need all in one place.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#offer" class="btn btn-shop"><i class="fas fa-shopping-bag me-2"></i> Shop Now</a>
+                        <a href="tel:03338951377" class="btn-call"><i class="fas fa-phone-alt me-2"></i> Call Us</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="static/poster2.jpg" alt="Kaaf Kaaf Banner" class="hero-img" 
+                         onerror="this.src='https://placehold.co/600x400/1a1a1a/F5A623?text=Kaaf+Kaaf+Banner'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION ================= -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold" style="color: var(--primary-dark);">Why <span style="color: var(--primary-gold);">Kaaf Kaaf</span>?</h2>
+                    <p class="text-muted">We bring the best deals right to your doorstep.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-tag"></i>
+                        <h5>Lower Price From Market</h5>
+                        <p>We guarantee the lowest prices on your daily groceries compared to local market rates.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-truck"></i>
+                        <h5>Hassle Free Online Shopping</h5>
+                        <p>Order from the comfort of your home and get everything delivered to your doorstep.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-star"></i>
+                        <h5>Premium Quality You Can Trust</h5>
+                        <p>We source only the best products so your family gets the quality they deserve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SPECIAL OFFER SECTION (Uses poster1) ================= -->
+    <section id="offer" class="offer-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="offer-card">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-md-6">
+                                <img src="static/poster1.jpg" alt="Pepsi Special Offer" 
+                                     onerror="this.src='https://placehold.co/600x600/D32F2F/FFFFFF?text=Pepsi+Offer'">
+                            </div>
+                            <div class="col-md-6 offer-details">
+                                <span class="badge-offer"><i class="fas fa-clock me-2"></i> Limited Time Offer</span>
+                                <h2 class="fw-bold" style="color: var(--primary-dark);">PEPSI <br> Cold Drink</h2>
+                                <p class="text-muted"><i class="fas fa-bottle-water me-2"></i> 6 Bottles (1.5L PET)</p>
+                                
+                                <div class="my-4">
+                                    <span class="price-strike">Rs. 1,200</span>
+                                    <span class="price-special">Rs. 954</span> <small class="text-success fw-bold">/ per pack</small>
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-3">
+                                    <span class="badge bg-success p-2 px-3"><i class="fas fa-check-circle me-1"></i> Best Price</span>
+                                    <span class="badge bg-primary p-2 px-3"><i class="fas fa-gem me-1"></i> Premium Quality</span>
+                                    <span class="badge bg-danger p-2 px-3"><i class="fas fa-gift me-1"></i> Free Delivery</span>
+                                </div>
+
+                                <div class="mt-4">
+                                    <a href="tel:03338951377" class="btn btn-shop w-100 text-center">
+                                        <i class="fas fa-phone-alt me-2"></i> Call Now to Order
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT / CTA SECTION ================= -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Get Your Order <span style="color: var(--primary-gold);">Delivered</span> Today!</h2>
+                    <p class="text-muted mb-3">Call us or visit our store. We're here to serve you.</p>
+                    <div class="phone-big">
+                        <i class="fas fa-phone-alt me-3" style="color: #fff;"></i> 0333-8951377
+                    </div>
+                    <div class="mt-4">
+                        <a href="tel:03338951377" class="btn btn-shop me-3">
+                            <i class="fas fa-phone me-2"></i> Call Now
+                        </a>
+                        <a href="#" class="btn btn-outline-light">
+                            <i class="fas fa-map-pin me-2"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5><span style="color: var(--primary-gold);">KAAF</span>KAAF</h5>
+                    <p class="mt-2" style="font-size: 0.9rem;">
+                        Cash & Carry – Where smart families save more.
+                    </p>
+                    <div>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <p class="mt-2" style="font-size: 0.8rem;">Follow us: <strong>@kaafcashandcarry</strong></p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-decoration-none text-secondary" style="font-size:0.9rem;">Home</a></li>
+                        <li><a href="#offer" class="text-decoration-none text-secondary" style="font-size:0.9rem;">Special Offers</a></li>
+                        <li><a href="#features" class="text-decoration-none text-secondary" style="font-size:0.9rem;">Why Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Visit Us</h5>
+                    <address style="font-style: normal; font-size:0.9rem;">
+                        <i class="fas fa-store me-2" style="color: var(--primary-gold);"></i> Heaven Plaza Basement,<br>
+                        Main Markaz, River Garden,<br>
+                        Islamabad.
+                    </address>
+                    <p><i class="fas fa-phone me-2" style="color: var(--primary-gold);"></i> 0333-8951377</p>
+                    <p><i class="fas fa-clock me-2" style="color: var(--primary-gold);"></i> Mon - Sat: 9AM - 10PM</p>
+                </div>
+            </div>
+            <hr class="mt-4" style="border-color: #333;">
+            <p class="text-center text-secondary" style="font-size: 0.8rem;">
+                &copy; 2026 Kaaf Kaaf Cash & Carry. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
